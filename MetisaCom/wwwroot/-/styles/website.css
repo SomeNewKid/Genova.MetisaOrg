@@ -31,6 +31,100 @@ header .site-title {
     text-align: center;
 }
 
+/* Content */
+
+article picture {
+    margin-top: 2.5rem;
+    margin-bottom: 3.5rem;
+}
+
+/* Native sprite frames: navigation (34 x 30) above footer (42 x 38). */
+@media screen {
+    :root {
+        --bird-sprite: url("/-/images/bird-light.png?v=3");
+    }
+
+    html[data-theme="dark"] {
+        --bird-sprite: url("/-/images/bird-dark.png?v=5");
+    }
+
+    @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) {
+            --bird-sprite: url("/-/images/bird-dark.png?v=5");
+        }
+    }
+}
+
+/* Main navigation */
+
+@media screen {
+    header > nav {
+        --nav-rule: #1064e2;
+        border-bottom: 1px solid var(--nav-rule);
+        margin-bottom: 3rem;
+    }
+
+    html[data-theme="dark"] header > nav {
+        --nav-rule: #74c1ff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) header > nav {
+            --nav-rule: #74c1ff;
+        }
+    }
+
+    header > nav > .layout-container {
+        padding-inline: 0;
+    }
+
+    header > nav li:has(> a:is([aria-current="page"], [aria-current="location"]))::before {
+        content: "";
+        position: absolute;
+        right: 100%;
+        bottom: -1px;
+        box-sizing: content-box;
+        width: 34px;
+        height: 30px;
+        padding-right: 0.2rem;
+        background: var(--bird-sprite) left top no-repeat content-box;
+        /* Extend the rule under the bird when the links wrap. */
+        border-bottom: 1px solid var(--nav-rule);
+        pointer-events: none;
+    }
+
+    header > nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 3rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    header > nav li {
+        position: relative;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Overlap the rule and let thicker borders grow downwards. */
+    header > nav a {
+        display: block;
+        margin-bottom: -1px;
+    }
+
+    header > nav a:is(:hover, :focus, :active, [aria-current="page"], [aria-current="location"]) {
+        border-bottom-width: 3px;
+        margin-bottom: -3px;
+    }
+
+    header > nav a:is([aria-current="page"], [aria-current="location"]):not(:hover) {
+        color: inherit;
+    }
+}
+
 /* Back to the top */
 
 .scroll-links .layout-container {
@@ -72,6 +166,47 @@ header .site-title {
 
 body > footer {
   margin-top: 3rem;
+}
+
+@media screen {
+    body > footer {
+        display: flow-root;
+        background-color: #c9c9c9;
+        border-top: 1px solid #bfbfbf;
+    }
+
+    html[data-theme="dark"] body > footer {
+        background-color: #303030;
+        border-top-color: #525252;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) body > footer {
+            background-color: #303030;
+            border-top-color: #525252;
+        }
+    }
+
+    /* Anchor the bird to the right edge of the footer's reading column. */
+    body > footer nav {
+        position: relative;
+        padding-top: 1.5rem;
+    }
+
+    body > footer nav ul {
+        margin-top: 0;
+    }
+
+    body > footer nav::before {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 100%;
+        width: 42px;
+        height: 38px;
+        background: var(--bird-sprite) left bottom no-repeat;
+        pointer-events: none;
+    }
 }
 
 body > footer .smallprint {

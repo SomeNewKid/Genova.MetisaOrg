@@ -140,6 +140,7 @@ public sealed class Website : WebsiteBase
         {
             new ImageDimensionsModifier(),
             new ThemeSpecificImageModifier(),
+            new AriaCurrentNavModifier(),
         };
 
         return baseModifiers.Concat(websiteModifiers);
