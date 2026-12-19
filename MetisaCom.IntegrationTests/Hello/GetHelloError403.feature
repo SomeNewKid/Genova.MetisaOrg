@@ -7,4 +7,4 @@
     When I request "/hello/error-403"
     Then the response status code should be 403
     And I should see "Forbidden" in the response
-    And I should see "TODO introduction about the forbidden error" in the response
+    And I should see "have permission to view" in the response

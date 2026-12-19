@@ -154,7 +154,7 @@ namespace Genova.MetisaCom.IntegrationTests.Hello
     await testRunner.AndAsync("I should see \"Bad request\" in the response", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 10
-    await testRunner.AndAsync("I should see \"TODO introduction about the bad request error\" in the response", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+    await testRunner.AndAsync("I should see \"understand your request\" in the response", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

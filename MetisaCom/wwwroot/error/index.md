@@ -4,6 +4,6 @@ image: placeholder
 
 # Unexpected error
 
-TODO introduction about the unexpected error.
+Something went wrong while loading this page.
 
 You can go back to the [home page](/) or browse the [sitemap](/sitemap) to continue.

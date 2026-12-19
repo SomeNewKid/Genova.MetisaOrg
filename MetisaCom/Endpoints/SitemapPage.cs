@@ -152,13 +152,9 @@ internal static class SitemapPage
     {
         List<PrimaryPage> pages = [];
 
-        AddPages(pages, "/foundations");
-        AddPages(pages, "/text-ai");
-        AddPages(pages, "/vision-ai");
-        AddPages(pages, "/audio-ai");
-        AddPages(pages, "/multimodal-ai");
-        AddPages(pages, "/agent-ai");
-        AddPages(pages, "/other-ai");
+        AddPages(pages, "/sandbox");
+        AddPages(pages, "/harness");
+        AddPages(pages, "/configuration");
         AddPages(pages, "/notices");
 
         return pages;

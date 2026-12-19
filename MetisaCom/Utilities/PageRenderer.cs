@@ -23,6 +23,7 @@ internal static class PageRenderer
     /// </summary>
     internal const bool ThemeSpecificImages = false;
 
+    private const bool UseHeroImage = false;
     private const string DefaultHeroImageName = "placeholder";
     private const bool NakedPage = false;
 
@@ -73,7 +74,7 @@ internal static class PageRenderer
             return null;
         }
 
-        string? heroImage = GetHeroImage(path, markdownDocument);
+        string? heroImage = UseHeroImage ? GetHeroImage(path, markdownDocument) : null;
 
         string template = GetHtmlTemplate(requestContext, query, bodyClass: null, heroImageName: heroImage);
         string[] splits = template.Split("{article}");
@@ -188,12 +189,12 @@ internal static class PageRenderer
 
         string bodyClassAttribute = string.IsNullOrEmpty(bodyClass) ? "" : $" class=\"{bodyClass}\"";
 
-        if (string.IsNullOrEmpty(heroImageName))
+        if (UseHeroImage && string.IsNullOrEmpty(heroImageName))
         {
             heroImageName = DefaultHeroImageName;
         }
 
-        string heroImage = string.IsNullOrEmpty(heroImageName) ? "" :
+        string heroImage = !UseHeroImage || string.IsNullOrEmpty(heroImageName) ? "" :
             ThemeSpecificImages ?
               $"""
               <picture class="hero" data-theme-swap>
@@ -223,7 +224,8 @@ internal static class PageRenderer
   {nonEssentialCss}
 """);
 
-        if (ThemeSpecificImages && !string.IsNullOrEmpty(heroImage))
+        // Article images can use data-theme-swap even when the page has no hero.
+        if (!hasEssentialQuery)
         {
             html.AppendLine("""
   <script nonce="{nonce}">
@@ -237,6 +239,7 @@ internal static class PageRenderer
       if(!isMismatch){return;}
       var html=d.documentElement;
       html.classList.add('theme-prehide');
+      setTimeout(function(){html.classList.remove('theme-prehide');},2000);
       var style=d.createElement('style');
       var nonce=(d.currentScript&&d.currentScript.nonce)||'';
       if(nonce)style.setAttribute('nonce',nonce);
@@ -244,7 +247,7 @@ internal static class PageRenderer
       d.head.appendChild(style);
       function pickDarkURL(pic){var src=pic&&pic.querySelector('source[media*="(prefers-color-scheme: dark)"]');if(!src)return null;var set=(src.getAttribute('srcset')||'').trim();if(!set)return null;var first=set.split(",")[0].trim();return first.split(/\s+/)[0]||null;}
       function pickLightURL(pic){var img=pic&&pic.querySelector('img');if(!img)return null;var u=(img.getAttribute('src')||'').trim();return u||null;}
-      function onReady(){var heroPic=d.querySelector('picture[data-theme-swap]');if(heroPic){var preloadURL=mismatchDark?pickDarkURL(heroPic):pickLightURL(heroPic);if(preloadURL){var link=d.createElement('link');link.rel='preload';link.as='image';link.href=preloadURL;d.head.appendChild(link);}}setTimeout(function(){html.classList.remove('theme-prehide');},2000);}
+      function onReady(){var firstPicture=d.querySelector('picture[data-theme-swap]');if(firstPicture){var preloadURL=mismatchDark?pickDarkURL(firstPicture):pickLightURL(firstPicture);if(preloadURL){var link=d.createElement('link');link.rel='preload';link.as='image';link.href=preloadURL;d.head.appendChild(link);}}}
       if(d.readyState==='loading'){d.addEventListener('DOMContentLoaded',onReady,{once:true});}else{onReady();}
     })();
   </script>
@@ -273,12 +276,21 @@ internal static class PageRenderer
 
   <hr class="visually-hidden"/>
 
+""");
+
+        if (!string.IsNullOrEmpty(heroImage))
+        {
+            html.AppendLine("""
   <div class="hero-image">
       <div class="layout-container">
         {heroImage}
       </div>
   </div>
 
+""");
+        }
+
+        html.AppendLine("""
   <main id="main">
     <article>
       <div class="layout-container">
@@ -299,23 +311,34 @@ internal static class PageRenderer
 
   <footer id="footer">
     <div class="layout-container">
-      <div class="reading-area">
-        <div class="footline">
-          <span>&copy;&nbsp;{year}</span>
-      
-          <nav aria-label="Footer links">
-            <ul class="inline-links">
-              <li><a href="/notices">Notices</a></li>
-              <li><a href="/sitemap">Sitemap</a></li>
-            </ul>
-          </nav>
-      
-          <p class="ai-notice">All images were generated using OpenAI’s ChatGPT.</p>
-
+      <nav aria-label="Footer site links">
+        <ul class="horizontal-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/notices">Notices</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="notices-heading">
+        <h2 id="notices-heading" class="visually-hidden">Footer notices</h2>
+        <div class="smallprint reading-area">
+          <p>The words and images on this site were largely generated with OpenAI’s Codex.</p>
+          <p>This site documents a personal attempt to learn artificial intelligence.</p>
+        </div>
+      </section>
+      <div class="footer-controls">
+        <div class="copyright">
+          <div class="cc-license">
+            <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/" title="Licensed under a Creative Commons Attribution-NonCommercial 4.0 International License">
+              <span class="cc-icon cc-icon--cc" aria-hidden="true"></span>
+              <span class="cc-icon cc-icon--by" aria-hidden="true"></span>
+              <span class="cc-icon cc-icon--nc" aria-hidden="true"></span>
+              <span class="visually-hidden">This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License</span>
+            </a>
+          </div>
         </div>
         <div id="theme-toggle"></div>
       </div>
-
+      
     </div>
   </footer>
 {nonEssentialJs}

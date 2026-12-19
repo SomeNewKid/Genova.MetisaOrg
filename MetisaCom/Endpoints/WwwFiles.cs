@@ -139,7 +139,7 @@ internal static class WwwFiles
         endpoints.MapGet($"/-/styles/bundled.{extension}", (HttpContext httpContext) =>
         {
             string global = GetGlobalStylesheet();
-            string website = GetFileFromTemplate(pathTemplate, "rusty-kane", extension) ?? string.Empty;
+            string website = GetFileFromTemplate(pathTemplate, "website", extension) ?? string.Empty;
             string contentType = FileHelper.GetContentType("bundled." + extension);
 
             return Results.Content($"{global}\n{website}", contentType);
@@ -177,10 +177,11 @@ internal static class WwwFiles
         endpoints.MapGet($"/-/scripts/bundled.{extension}", (HttpContext httpContext) =>
         {
             string global = GetGlobalScript();
-            string website = GetFileFromTemplate(pathTemplate, "rusty-kane", extension) ?? string.Empty;
+            string themeImageSwap = GetFileFromTemplate(pathTemplate, "theme-image-swap", extension) ?? string.Empty;
+            string website = GetFileFromTemplate(pathTemplate, "website", extension) ?? string.Empty;
             string contentType = FileHelper.GetContentType("bundled." + extension);
 
-            return Results.Content($"{global}\n{website}", contentType);
+            return Results.Content($"{global}\n{themeImageSwap}\n{website}", contentType);
         })
         .CacheOutput(Website.CachePolicyName).WithTags(Website.CachePolicyTag)
         .WithMetadata(new WebsiteRouteInfo(Website.Identifier));
@@ -382,16 +383,16 @@ internal static class WwwFiles
 
             LightTheme = new StyleTheme
             {
-                Foreground = "#303030",
-                Background = "#e9ebee",
-                LinkColor = "#416a95",
+                Foreground = "#383838",
+                Background = "#d4d4d4",
+                LinkColor = "#1064e2",
             },
 
             DarkTheme = new StyleTheme
             {
-                Foreground = "#e9ebee",
-                Background = "#303030",
-                LinkColor = "#73a2d3",
+                Foreground = "#d5d5d5",
+                Background = "#333333",
+                LinkColor = "#74c1ff",
             },
         };
 

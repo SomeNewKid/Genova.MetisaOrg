@@ -10,6 +10,7 @@ using Genova.Common.Models;
 using Genova.Common.Models.Csp;
 using Genova.Common.Websites;
 using Genova.MetisaCom.Endpoints;
+using Genova.MetisaCom.Html;
 using Genova.MetisaCom.Utilities;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.OutputCaching;
@@ -136,7 +137,10 @@ public sealed class Website : WebsiteBase
         IEnumerable<IHtmlModifier> baseModifiers = base.GetHtmlModifiers(pathAndQuery);
 
         IEnumerable<IHtmlModifier> websiteModifiers = new IHtmlModifier[]
-        { };
+        {
+            new ImageDimensionsModifier(),
+            new ThemeSpecificImageModifier(),
+        };
 
         return baseModifiers.Concat(websiteModifiers);
     }
